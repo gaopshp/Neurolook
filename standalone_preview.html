@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeuroLook - Deine Offline KI</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Babel for compiling JSX in browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              neuro: {
+                950: '#020617', 
+                900: '#0f172a',
+                800: '#1e293b',
+                accent: '#22d3ee', 
+                glow: '#818cf8', 
+              }
+            },
+            backgroundImage: {
+              'grid-pattern': "linear-gradient(to right, #1e293b 1px, transparent 1px), linear-gradient(to bottom, #1e293b 1px, transparent 1px)",
+            },
+            animation: {
+              'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'float': 'float 6s ease-in-out infinite',
+              'shine': 'shine 2s linear infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              shine: {
+                '0%': { backgroundPosition: '200% center' },
+                '100%': { backgroundPosition: '-200% center' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    
+    <!-- Global Styles -->
+    <style>
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        background-color: #020617;
+        color: white;
+      }
+      .bg-tech-grid {
+        background-size: 40px 40px;
+        background-image: linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+        mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+      }
+      .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #020617;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+    </style>
+
+    <!-- Import Map to resolve dependencies from CDN -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "lucide-react": "https://esm.sh/lucide-react@0.292.0"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Application Code -->
+    <script type="text/babel" data-type="module">
+      import React, { useState, useEffect } from 'react';
+      import ReactDOM from 'react-dom/client';
+      import { 
+        ArrowDown, ShieldCheck, Sparkles, Cpu, Lock, HardDrive, 
+        MonitorPlay, Lightbulb, Eye, Network, BarChart3, Mail, 
+        FileText, Shield, ServerOff, Fingerprint, LockKeyhole,
+        TrendingUp, PieChart, Globe, CreditCard, Check, ArrowRight,
+        Github, Twitter, Linkedin
+      } from 'lucide-react';
+
+      // --- Navbar Component ---
+      const Navbar = () => {
+        return (
+          <nav className="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-[#020617]/70 backdrop-blur-xl">
+            <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+              <div className="flex items-center gap-3 cursor-default">
+                 <span className="text-3xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500 drop-shadow-[0_0_15px_rgba(34,211,238,0.3)]">
+                   NeuroLook
+                 </span>
+              </div>
+            </div>
+          </nav>
+        );
+      };
+
+      // --- Hero Component ---
+      const Hero = () => {
+        return (
+          <div className="relative z-10 max-w-7xl mx-auto px-6 flex flex-col items-center justify-center text-center h-full pt-20">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-cyan-500/20 blur-[100px] -z-10"></div>
+            <div className="mb-8 animate-float">
+              <span className="inline-flex items-center px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-sm font-medium tracking-wide shadow-[0_0_15px_rgba(34,211,238,0.2)]">
+                <Sparkles className="w-4 h-4 mr-2" />
+                Die nächste Generation der Desktop-KI
+              </span>
+            </div>
+            <h1 className="text-5xl md:text-8xl font-black tracking-tight mb-8 leading-[1.1]">
+              <span className="text-white drop-shadow-xl">Deine Intelligenz.</span><br />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 drop-shadow-[0_0_30px_rgba(6,182,212,0.4)]">
+                Tief im System.
+              </span>
+            </h1>
+            <p className="text-lg md:text-2xl text-slate-300 max-w-3xl mb-12 leading-relaxed font-light">
+              NeuroLook analysiert deine Workflows im Hintergrund und liefert intelligente Impulse.
+              <br className="hidden md:block"/> 
+              <span className="text-white font-semibold">100% Offline.</span> Verschlüsselt auf deiner Hardware.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4 md:gap-6">
+              <div className="glass-panel px-6 py-3 rounded-xl flex items-center gap-3 hover:border-cyan-500/50 transition-colors group cursor-default">
+                  <div className="p-2 rounded-lg bg-cyan-500/10 group-hover:bg-cyan-500/20 transition-colors">
+                      <ShieldCheck className="w-6 h-6 text-cyan-400" />
+                  </div>
+                  <div className="text-left">
+                      <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Privacy</div>
+                      <div className="text-sm font-bold text-slate-100">Local Vault</div>
+                  </div>
+              </div>
+              <div className="glass-panel px-6 py-3 rounded-xl flex items-center gap-3 hover:border-indigo-500/50 transition-colors group cursor-default">
+                  <div className="p-2 rounded-lg bg-indigo-500/10 group-hover:bg-indigo-500/20 transition-colors">
+                      <Cpu className="w-6 h-6 text-indigo-400" />
+                  </div>
+                  <div className="text-left">
+                      <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Power</div>
+                      <div className="text-sm font-bold text-slate-100">NPU Accelerated</div>
+                  </div>
+              </div>
+            </div>
+            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce text-slate-600">
+              <ArrowDown className="w-6 h-6 opacity-50" />
+            </div>
+          </div>
+        );
+      };
+
+      // --- Features Component ---
+      const FeatureCard = ({ icon: Icon, title, description }) => (
+        <div className="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-all duration-300 group relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div className="relative z-10">
+              <div className="w-14 h-14 rounded-xl bg-slate-800/50 border border-white/10 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-cyan-500/50 transition-all duration-300 shadow-lg">
+              <Icon className="w-7 h-7 text-cyan-400 group-hover:text-cyan-200" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-200 tracking-tight">{title}</h3>
+              <p className="text-slate-400 leading-relaxed text-sm group-hover:text-slate-300">{description}</p>
+          </div>
+        </div>
+      );
+
+      const Features = () => {
+        const features = [
+          {
+            icon: Lock,
+            title: "Militär-Grad Verschlüsselung",
+            description: "Deine Daten bleiben lokal. NeuroLook speichert alles in einem verschlüsselten Vault direkt auf deiner SSD. Kein Cloud-Upload."
+          },
+          {
+            icon: MonitorPlay,
+            title: "Kontextuelle Analyse",
+            description: "NeuroLook beobachtet leise deine Arbeitsprozesse. Es lernt deine Muster und versteht Zusammenhänge über Apps hinweg."
+          },
+          {
+            icon: HardDrive,
+            title: "Lokale LLM Power",
+            description: "Wir nutzen optimierte, quantisierte Modelle (Llama 3, Mistral), die effizient auf deiner lokalen Hardware laufen."
+          },
+          {
+            icon: Lightbulb,
+            title: "Proaktive Impulse",
+            description: "Kein hektischer Chatbot. NeuroLook meldet sich nur, wenn es wirklich relevante Verbesserungsvorschläge hat."
+          },
+          {
+            icon: Eye,
+            title: "Screen Awareness",
+            description: "Versteht visuelle Inhalte auf deinem Bildschirm. Erkennt Diagramme und Fehlercodes sofort."
+          },
+          {
+            icon: Network,
+            title: "Offline Knowledge Graph",
+            description: "Verbindet Dokumente, E-Mails und Notizen zu einem persönlichen Wissensnetzwerk, das mit dir wächst."
+          }
+        ];
+
+        return (
+          <div className="max-w-7xl mx-auto px-6 py-20 w-full">
+            <div className="mb-20">
+              <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">
+                Warum <span className="text-cyan-400 drop-shadow-[0_0_15px_rgba(34,211,238,0.5)]">NeuroLook?</span>
+              </h2>
+              <p className="text-slate-400 text-lg md:text-xl max-w-2xl border-l-4 border-cyan-500 pl-6">
+                Wir definieren neu, wie KI auf dem Desktop funktionieren sollte. <br/>
+                <span className="text-white">Nicht als Werkzeug, sondern als unsichtbarer Partner.</span>
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {features.map((f, i) => (
+                <FeatureCard key={i} {...f} />
+              ))}
+            </div>
+          </div>
+        );
+      };
+
+      // --- IntegrationDemo Component ---
+      const IntegrationDemo = () => {
+        const [activeAnalysis, setActiveAnalysis] = useState(0);
+
+        useEffect(() => {
+          const interval = setInterval(() => {
+            setActiveAnalysis((prev) => (prev + 1) % 3);
+          }, 5000); 
+          return () => clearInterval(interval);
+        }, []);
+
+        const scenarios = [
+          {
+            title: "Finanz-Check",
+            app: "Excel & PDF Reader",
+            insight: "Diskrepanz erkannt: Q3 Zahlen weichen vom Forecast ab.",
+            icon: <BarChart3 className="w-5 h-5 text-emerald-400" />,
+            color: "border-emerald-500/50"
+          },
+          {
+            title: "Team-Assistenz",
+            app: "Outlook / Mail",
+            insight: "Du hast versprochen, das Budget heute zu senden. Entwurf hier.",
+            icon: <Mail className="w-5 h-5 text-blue-400" />,
+            color: "border-blue-500/50"
+          },
+          {
+            title: "Code-Optimierung",
+            app: "VS Code",
+            insight: "SQL-Query ist ineffizient. Indexierung vorgeschlagen.",
+            icon: <FileText className="w-5 h-5 text-orange-400" />,
+            color: "border-orange-500/50"
+          }
+        ];
+
+        return (
+          <div className="max-w-7xl mx-auto px-6 w-full flex flex-col lg:flex-row items-center gap-16">
+            <div className="lg:w-1/2 order-2 lg:order-1">
+              <div className="inline-block px-3 py-1 mb-4 rounded border border-cyan-500/30 bg-cyan-900/20 text-cyan-300 text-xs font-mono">
+                 SYSTEM ARCHITECTURE
+              </div>
+              <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight">
+                Deep Desktop <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-500">Integration.</span>
+              </h2>
+              <p className="text-xl text-slate-400 mb-8 leading-relaxed">
+                NeuroLook ist keine weitere App, die du öffnen musst. Es ist eine intelligente Schicht über deinem OS. 
+                Es "sieht", was du siehst und denkt mit.
+              </p>
+              <div className="space-y-6">
+                  {[
+                      "Passives Monitoring ohne Performance-Verlust",
+                      "Kontext-Awareness über App-Grenzen hinweg",
+                      "Kein Internetzugang für die Analyse nötig"
+                  ].map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-4 group">
+                          <span className="text-slate-300 text-lg font-medium group-hover:text-white transition-colors border-l-2 border-transparent group-hover:border-cyan-400 pl-4 -ml-4">
+                            {item}
+                          </span>
+                      </div>
+                  ))}
+              </div>
+            </div>
+            {/* The Visual Mockup */}
+            <div className="lg:w-1/2 w-full relative order-1 lg:order-2">
+              <div className="absolute inset-0 bg-gradient-to-tr from-cyan-600/20 to-purple-600/20 blur-[80px] rounded-full animate-pulse-slow"></div>
+              <div className="relative glass-panel rounded-2xl shadow-2xl overflow-hidden aspect-[4/3] flex flex-col border border-white/10 ring-1 ring-white/5">
+                {/* Header */}
+                <div className="h-10 bg-black/20 border-b border-white/5 flex items-center px-4 gap-2 backdrop-blur-sm">
+                  {/* Window controls removed */}
+                  <div className="ml-auto px-3 py-1 rounded bg-white/5 text-[10px] font-mono text-slate-400">
+                      {scenarios[activeAnalysis].app}
+                  </div>
+                </div>
+                {/* Content Body */}
+                <div className="flex-1 p-8 relative overflow-hidden">
+                   <div className="space-y-6 opacity-30">
+                      <div className="flex gap-4">
+                          <div className="w-1/3 h-32 bg-slate-600/50 rounded-lg animate-pulse"></div>
+                          <div className="w-2/3 space-y-3">
+                              <div className="h-4 bg-slate-500 rounded w-full"></div>
+                              <div className="h-4 bg-slate-500 rounded w-3/4"></div>
+                              <div className="h-4 bg-slate-500 rounded w-5/6"></div>
+                          </div>
+                      </div>
+                      <div className="h-2 bg-slate-600 rounded w-full"></div>
+                      <div className="h-2 bg-slate-600 rounded w-full"></div>
+                      <div className="h-2 bg-slate-600 rounded w-2/3"></div>
+                   </div>
+                   <div className="absolute bottom-6 right-6 left-6 md:left-auto md:w-[340px] bg-[#0f172a]/95 backdrop-blur-2xl border border-cyan-500/40 rounded-xl shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)] overflow-hidden transition-all duration-500 transform hover:scale-105">
+                      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-400 to-indigo-500"></div>
+                      <div className="p-5">
+                        <div className="flex justify-between items-start mb-4">
+                           <div className="flex items-center gap-2">
+                              <div className="p-1.5 bg-cyan-500/10 rounded-lg">
+                                  <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
+                              </div>
+                              <span className="text-sm font-bold text-white tracking-wide">NeuroLook</span>
+                           </div>
+                           <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700">AI DETECTED</span>
+                        </div>
+                        <div className={`p-3 rounded-lg bg-slate-800/50 border border-l-4 ${scenarios[activeAnalysis].color} border-slate-700/50 mb-4 transition-all duration-300`}>
+                            <div className="flex gap-3">
+                                {scenarios[activeAnalysis].icon}
+                                <div>
+                                  <div className="text-xs font-bold text-slate-300 mb-1">{scenarios[activeAnalysis].title}</div>
+                                  <div className="text-sm text-slate-400 leading-snug">{scenarios[activeAnalysis].insight}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="flex gap-3">
+                          <button className="flex-1 text-xs py-2 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-bold transition-colors shadow-lg shadow-cyan-900/20">
+                            Details
+                          </button>
+                          <button className="px-3 text-xs py-2 rounded bg-slate-800 hover:bg-slate-700 text-slate-400 transition-colors border border-slate-700">
+                            Dismiss
+                          </button>
+                        </div>
+                      </div>
+                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // --- Security Component ---
+      const Security = () => {
+        return (
+          <div className="max-w-7xl mx-auto px-6 w-full text-center">
+            <div className="inline-block p-3 rounded-full bg-indigo-500/10 mb-6">
+              <Shield className="w-10 h-10 text-indigo-400" />
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold mb-8">
+              Deine Daten. <span className="text-indigo-400">Punkt.</span>
+            </h2>
+            <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-16">
+              In einer Welt von Cloud-Abonnements und Data-Mining ist NeuroLook die Festung. 
+              Kein Training auf deinen Daten. Keine API-Calls an Dritte.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-indigo-500/10 transition-colors"></div>
+                <ServerOff className="w-10 h-10 text-slate-400 mb-6 group-hover:text-indigo-400 transition-colors" />
+                <h3 className="text-xl font-bold mb-3">100% Offline</h3>
+                <p className="text-slate-400 text-sm">
+                  Zieh den Stecker. NeuroLook funktioniert weiter. Die KI lebt auf deinem Chip, nicht in einem Rechenzentrum in Übersee.
+                </p>
+              </div>
+              <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-cyan-500/10 transition-colors"></div>
+                <LockKeyhole className="w-10 h-10 text-slate-400 mb-6 group-hover:text-cyan-400 transition-colors" />
+                <h3 className="text-xl font-bold mb-3">Lokaler Vault</h3>
+                <p className="text-slate-400 text-sm">
+                  Alle Indizes und Vektor-Datenbanken werden lokal mit AES-256 verschlüsselt. Nur du hast den Schlüssel.
+                </p>
+              </div>
+              <div className="bg-slate-900 border border-slate-800 p-8 rounded-2xl relative overflow-hidden group">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-purple-500/5 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:bg-purple-500/10 transition-colors"></div>
+                <Fingerprint className="w-10 h-10 text-slate-400 mb-6 group-hover:text-purple-400 transition-colors" />
+                <h3 className="text-xl font-bold mb-3">Kein Training</h3>
+                <p className="text-slate-400 text-sm">
+                  Wir nutzen deine Daten nicht, um unsere Modelle zu trainieren. Was auf deinem PC passiert, bleibt auf deinem PC.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // --- Investors Component ---
+      const Investors = () => {
+        return (
+          <div className="max-w-7xl mx-auto px-6 w-full py-20">
+            <div className="flex flex-col md:flex-row gap-12 items-start">
+              <div className="md:w-1/2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold tracking-wide uppercase mb-6">
+                  <TrendingUp className="w-3 h-3" />
+                  Business Case
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                  Der Shift zu <br />
+                  <span className="text-emerald-400">Edge AI</span>
+                </h2>
+                <p className="text-lg text-slate-400 mb-8 leading-relaxed">
+                  Unternehmen verbieten zunehmend Cloud-KI (ChatGPT, Copilot) aus Angst vor Datenabfluss. 
+                  NeuroLook füllt dieses Vakuum mit einer Enterprise-Ready Lösung, die 100% lokal läuft.
+                </p>
+                <div className="space-y-8">
+                  <div className="flex gap-4">
+                    <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center shrink-0">
+                       <Globe className="w-6 h-6 text-cyan-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-2">Total Addressable Market</h3>
+                      <p className="text-slate-400">
+                        Der Markt für datenschutzkonforme KI-Lösungen wächst rasant. Privatsphäre wird zum ultimativen Luxusgut der digitalen Ära.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center shrink-0">
+                       <PieChart className="w-6 h-6 text-purple-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-white mb-2">Unser USP</h3>
+                      <p className="text-slate-400">
+                        Während andere Wrapper um OpenAI bauen, besitzen wir die Technologie für 
+                        <span className="text-white font-bold"> On-Device Vektorisierung</span> und System-Integration.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="md:w-1/2 w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 relative overflow-hidden">
+                 <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -z-10"></div>
+                 <h3 className="text-lg font-semibold text-white mb-6 border-b border-slate-800 pb-4">Geplantes Erlösmodell</h3>
+                 <div className="space-y-4 mb-8">
+                    <div className="p-5 bg-slate-800/40 rounded-xl border border-slate-700/50">
+                        <div className="flex justify-between items-start mb-2">
+                          <div className="flex items-center gap-2">
+                              <CreditCard className="w-5 h-5 text-emerald-400" />
+                              <span className="font-bold text-white">Einmalzahlung (Lizenz)</span>
+                          </div>
+                        </div>
+                        <p className="text-slate-400 text-sm mb-4">
+                          Kein Abo-Modell. Der Kunde kauft die Software und besitzt sie für immer. Maximale Unabhängigkeit.
+                        </p>
+                        <div className="mt-4 pt-4 border-t border-slate-700/50 flex justify-between items-center">
+                            <div className="text-sm text-slate-500">Preisspanne</div>
+                            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+                                50€ - 500€
+                            </div>
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 text-center">
+                            <div className="text-sm text-slate-400 mb-1">Personal</div>
+                            <div className="font-bold text-white">ca. 50€</div>
+                            <div className="text-[10px] text-slate-500 mt-1">Für Privatnutzer & Studenten</div>
+                        </div>
+                        <div className="p-4 bg-slate-950 rounded-lg border border-slate-800 text-center">
+                            <div className="text-sm text-slate-400 mb-1">Commercial</div>
+                            <div className="font-bold text-white">bis 500€</div>
+                            <div className="text-[10px] text-slate-500 mt-1">Für Enterprise & Power-User</div>
+                        </div>
+                    </div>
+                 </div>
+                 <div className="bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20">
+                     <ul className="space-y-2">
+                         <li className="flex items-center gap-2 text-sm text-emerald-200">
+                             <Check className="w-4 h-4 text-emerald-400" />
+                             <span>Hohe Marge durch Software-Only Produkt</span>
+                         </li>
+                         <li className="flex items-center gap-2 text-sm text-emerald-200">
+                             <Check className="w-4 h-4 text-emerald-400" />
+                             <span>Keine laufenden Serverkosten pro Nutzer</span>
+                         </li>
+                     </ul>
+                 </div>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // --- App Component ---
+      const App = () => {
+        return (
+          <div className="bg-[#020617] min-h-screen text-white relative selection:bg-cyan-500/30">
+            <div className="fixed inset-0 pointer-events-none z-0">
+              <div className="absolute inset-0 bg-tech-grid opacity-40"></div>
+              <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px]"></div>
+              <div className="absolute bottom-[20%] right-[-5%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[120px]"></div>
+            </div>
+
+            <Navbar />
+            
+            <main className="snap-y snap-mandatory h-screen overflow-y-scroll scroll-smooth relative z-10">
+              <section id="start" className="snap-start h-screen w-full flex items-center justify-center relative">
+                <Hero />
+              </section>
+              <section id="features" className="snap-start min-h-screen w-full flex items-center justify-center relative">
+                 <Features />
+              </section>
+              <section id="integration" className="snap-start min-h-screen w-full flex items-center justify-center relative">
+                <IntegrationDemo />
+              </section>
+              <section id="security" className="snap-start min-h-screen w-full flex items-center justify-center relative">
+                <Security />
+              </section>
+              <section id="investors" className="snap-start min-h-screen w-full flex items-center justify-center relative">
+                <Investors />
+              </section>
+            </main>
+          </div>
+        );
+      };
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
